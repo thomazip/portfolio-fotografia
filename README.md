@@ -2,42 +2,44 @@
 
 Portfólio de fotografia esportiva (basquete e futebol) e retratos.
 
-**Site no ar:** [thomazfotografia.netlify.app](https://thomazfotografia.netlify.app/)
+🔗 **Site:** [thomazfotografia.netlify.app](https://thomazfotografia.netlify.app/)
 
-## Sobre o projeto
+## O site
 
-Site estático de uma página só: HTML, CSS e JavaScript puro, sem frameworks nem etapa de build. Tudo fica em `index.html` e as fotos na pasta `fotos/`.
+Página única, estática, feita em HTML, CSS e JavaScript puro, sem dependências nem etapa de build.
 
-- **Topo:** quatro molduras verticais que trocam de foto sozinhas, com fade suave (pausa ao passar o mouse e botão "Pausar fotos")
-- **Trabalhos:** carrossel arrastável por categoria (Esporte, Retratos, Outros), com setas, barra de progresso e contador
-- **Visualizador:** abre a foto em tela cheia, com navegação por setas, teclado e deslizar no celular
-- **Sobre** e **Contato:** e-mail, Instagram e WhatsApp
-- **Visual:** fundo claro, azul-marinho e fonte Schibsted Grotesk
-- **Acessibilidade:** navegação por teclado e respeito à preferência de "reduzir movimento" do sistema
+- **Topo:** nome com entrada animada e quatro molduras verticais que trocam de foto sozinhas (pausa ao passar o mouse e botão "Pausar fotos").
+- **Trabalhos:** carrossel arrastável por categoria (Esporte, Retratos, Outros), com setas, contador e barra de progresso.
+- **Visualizador:** clique em qualquer foto para ampliar; navega com setas, teclado ou deslizando no celular.
+- **Sobre e Contato:** texto curto, e-mail, Instagram e WhatsApp.
+- **Acessibilidade:** navegação por teclado e respeito à opção "reduzir movimento" do sistema.
 
 ## Como adicionar ou trocar fotos
 
-1. Coloque o arquivo `.jpg` na pasta `fotos/`.
-2. No `index.html`, procure o bloco **"COMO ADICIONAR OU TROCAR FOTOS"** e adicione uma linha na lista certa:
+Tudo fica em um único bloco no `index.html`, marcado como **"COMO ADICIONAR OU TROCAR FOTOS"**:
 
+1. Coloque o arquivo `.jpg` na pasta `fotos/`.
+2. Adicione uma linha na lista certa:
    ```js
    {"src": "fotos/NOME-DO-ARQUIVO.jpg", "alt": "o que aparece na foto"},
    ```
-
-   - `DESTAQUES`: fotos que se revezam nas molduras do topo (prefira verticais)
-   - `FOTOS`: carrosséis da seção Trabalhos (`esporte`, `retratos`, `outros`)
-   - `HERO`: sua foto na seção Sobre
-
 3. A ordem das linhas é a ordem no site. Para tirar uma foto, apague a linha.
 
-## Deploy
+| Lista | Onde aparece |
+|---|---|
+| `DESTAQUES` | Molduras do topo (prefira fotos verticais) |
+| `FOTOS.esporte`, `FOTOS.retratos`, `FOTOS.outros` | Carrosséis da seção Trabalhos |
+| `HERO` | Foto da seção Sobre |
 
-Cada push na branch `main` é publicado automaticamente pelo Netlify.
+## Estrutura
 
-Para ver o site no computador antes de publicar:
-
-```bash
-python3 -m http.server 8000
+```
+index.html   página inteira (estilos e scripts incluídos)
+fotos/       imagens do portfólio
 ```
 
-Depois abra `http://localhost:8000` no navegador.
+## Publicação
+
+Deploy automático no Netlify a cada push na branch `main`.
+
+© 2026 Fernando Thomaz. Todas as fotos são de minha autoria.
