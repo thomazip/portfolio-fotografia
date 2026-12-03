@@ -11,7 +11,7 @@ Página única, estática, feita em HTML, CSS e JavaScript puro, sem dependênci
 - **Topo:** nome com entrada animada e quatro molduras verticais que trocam de foto sozinhas (pausa ao passar o mouse e botão "Pausar fotos").
 - **Trabalhos:** carrossel arrastável por categoria (Esporte, Retratos, Outros), com setas, contador e barra de progresso.
 - **Visualizador:** clique em qualquer foto para ampliar; navega com setas, teclado ou deslizando no celular.
-- **Sobre e Contato:** texto curto, e-mail, Instagram e WhatsApp.
+- **Sobre e Contato:** texto curto, e-mail, Instagram, WhatsApp e link para os álbuns à venda na [Banlek](https://banlek.com/fernandolthomaz).
 - **Acessibilidade:** navegação por teclado e respeito à opção "reduzir movimento" do sistema.
 
 ## Como adicionar ou trocar fotos
