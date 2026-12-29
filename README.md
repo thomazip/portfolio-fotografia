@@ -8,7 +8,7 @@ Portfólio de fotografia esportiva (basquete e futebol) e retratos.
 
 Página única, estática, feita em HTML, CSS e JavaScript puro, sem dependências nem etapa de build.
 
-- **Topo:** nome com entrada animada e quatro molduras verticais que trocam de foto sozinhas (pausa ao passar o mouse e botão "Pausar fotos").
+- **Topo:** nome com entrada animada e quatro molduras verticais que trocam de foto sozinhas, em ordem aleatória a cada visita (pausa ao passar o mouse e botão "Pausar fotos").
 - **Trabalhos:** carrossel arrastável por categoria (Esporte, Retratos, Outros), com setas, contador e barra de progresso.
 - **Visualizador:** clique em qualquer foto para ampliar; navega com setas, teclado ou deslizando no celular.
 - **Sobre e Contato:** texto curto, e-mail, Instagram, WhatsApp e link para os álbuns à venda na [Banlek](https://banlek.com/fernandolthomaz).
@@ -27,8 +27,7 @@ Tudo fica em um único bloco no `index.html`, marcado como **"COMO ADICIONAR OU 
 
 | Lista | Onde aparece |
 |---|---|
-| `DESTAQUES` | Molduras do topo (prefira fotos verticais) |
-| `FOTOS.esporte`, `FOTOS.retratos`, `FOTOS.outros` | Carrosséis da seção Trabalhos |
+| `FOTOS.esporte`, `FOTOS.retratos`, `FOTOS.outros` | Carrosséis da seção Trabalhos. As verticais de `esporte` também entram no sorteio das molduras do topo (`"topo": false` na linha tira a foto do sorteio) |
 | `HERO` | Foto da seção Sobre |
 
 ## Estrutura

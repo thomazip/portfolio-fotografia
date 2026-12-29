@@ -229,7 +229,7 @@ footer span{display:inline-flex;align-items:center;min-height:44px}
       <h1 data-split>Fernando Thomaz</h1>
       <p class="hero-meta"><b>Fotografia esportiva e retratos</b><span>Basquete · Futebol</span></p>
     </div>
-    <!-- As fotos destas molduras vêm da lista DESTAQUES, no bloco "COMO ADICIONAR OU TROCAR FOTOS" lá embaixo -->
+    <!-- As fotos destas molduras são sorteadas entre as verticais da lista FOTOS.esporte, no bloco "COMO ADICIONAR OU TROCAR FOTOS" lá embaixo -->
     <ul class="frames" id="destaques" aria-label="Fotos em destaque"></ul>
     <div class="frames-foot"><button type="button" id="pausa" aria-pressed="false"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx=".6"/><rect x="7.4" y="1.5" width="2.6" height="9" rx=".6"/></svg><span>Pausar fotos</span></button></div>
   </div>
@@ -307,25 +307,12 @@ footer span{display:inline-flex;align-items:center;min-height:44px}
       - Toda linha termina com vírgula, menos a última da lista.
    3. A ordem das linhas é a ordem no site. Para tirar uma foto, apague a linha.
 
-   DESTAQUES  -> fotos das 4 molduras do topo (use 8 ou mais, de preferência
-                 verticais). Elas se revezam sozinhas nas molduras.
    FOTOS      -> carrosséis da seção Trabalhos: esporte, retratos, outros.
+                 As 4 molduras do topo sorteiam sozinhas entre as fotos verticais
+                 da lista esporte: foto nova de esporte entra no sorteio automaticamente.
+                 Para deixar uma foto fora do topo, ponha "topo": false na linha.
    HERO       -> sua foto na seção Sobre.
    ===================================================================== */
-const DESTAQUES = [
-  {"src": "fotos/esporte-02.jpg", "alt": "Dois jogadores disputando a bola em um drible"},
-  {"src": "fotos/esporte-08.jpg", "alt": "Jogador de colete amarelo se preparando para dominar a bola"},
-  {"src": "fotos/retrato-02.jpg", "alt": "Retrato em preto e branco de um jogador diante de um alambrado"},
-  {"src": "fotos/esporte-01.jpg", "alt": "Jogador de basquete de costas na quadra coberta"},
-  {"src": "fotos/esporte-03.jpg", "alt": "Jogador conduzindo a bola no campo sintético"},
-  {"src": "fotos/retrato-01.jpg", "alt": "Retrato de um jovem olhando para cima"},
-  {"src": "fotos/esporte-06.jpg", "alt": "Drible em quadra com o fundo em movimento"},
-  {"src": "fotos/esporte-04.jpg", "alt": "Jogador segurando a bola atrás de um alambrado"},
-  {"src": "fotos/esporte-10.jpg", "alt": "Jogador de camisa amarela conduzindo a bola"},
-  {"src": "fotos/outros-03.jpg", "alt": "Momento de oração durante um culto"},
-  {"src": "fotos/esporte-09.jpg", "alt": "Jogador de colete amarelo, de costas, caminhando no campo sintético"},
-  {"src": "fotos/esporte-11.jpg", "alt": "Jogador com o pé sobre a bola, gesticulando no campo sintético"}
-];
 /*FOTOS_INI*/
 let HERO = "fotos/fernando.jpg";
 const FOTOS = {
@@ -379,25 +366,26 @@ const cursorEl=$('.cur');
 const h1=$('[data-split]'),txt=h1.textContent;h1.setAttribute('aria-label',txt);
 let n=0;h1.innerHTML=txt.split(' ').map(w=>'<span class="wd" aria-hidden="true">'+[...w].map(c=>'<span class="ch" style="--d:'+((n++)*.035).toFixed(3)+'s">'+c+'</span>').join('')+'</span>').join(' ');
 /* --- Topo: 4 molduras que se revezam ---
-   As fotos de DESTAQUES são distribuídas entre as molduras; a cada 3,2 s uma moldura
-   (uma por vez, em ordem) troca para a próxima foto com fade + desfoque cruzado. */
-const frames=$('#destaques'),FR=innerWidth<=700?4:4,pools=Array.from({length:FR},()=>[]);
-DESTAQUES.forEach((f,i)=>pools[i%FR].push(f));
-const fEls=pools.map((pool,i)=>{
+   A cada visita, as fotos verticais de FOTOS.esporte são embaralhadas numa fila única; a cada 3,2 s
+   uma moldura (uma por vez, em ordem) troca para a próxima da fila com fade + desfoque cruzado.
+   A foto que sai volta para o fim da fila: nunca há repetida na tela e todas aparecem. */
+const fila=FOTOS.esporte.filter(f=>f.topo!==false&&!(f.w>f.h));
+for(let i=fila.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fila[i],fila[j]]=[fila[j],fila[i]]}
+const frames=$('#destaques'),naTela=fila.splice(0,4),FR=naTela.length;
+const fEls=naTela.map((f,i)=>{
   const li=document.createElement('li');li.className='frame';li.tabIndex=0;li.setAttribute('role','button');
-  li.style.setProperty('--d',(.35+i*.09).toFixed(2)+'s');li.dataset.k=0;
-  const im=new Image();im.src=pool[0].src;im.alt=pool[0].alt||'';im.className='on';im.decoding='async';if(i===0)im.fetchPriority='high';
-  li.appendChild(im);li.setAttribute('aria-label',(pool[0].alt||'Foto')+' (ampliar)');
-  const open=()=>{const cur=pool[+li.dataset.k];for(const k in FOTOS){const j=FOTOS[k].findIndex(f=>f.src===cur.src);if(j>-1)return openLb(k,j)}};
+  li.style.setProperty('--d',(.35+i*.09).toFixed(2)+'s');
+  const im=new Image();im.src=f.src;im.alt=f.alt||'';im.className='on';im.decoding='async';if(i===0)im.fetchPriority='high';
+  li.appendChild(im);li.setAttribute('aria-label',(f.alt||'Foto')+' (ampliar)');
+  const open=()=>{const cur=naTela[i];for(const k in FOTOS){const j=FOTOS[k].findIndex(f=>f.src===cur.src);if(j>-1)return openLb(k,j)}};
   li.addEventListener('click',open);li.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
   frames.appendChild(li);return li});
 function swap(i){
-  const li=fEls[i],pool=pools[i];if(pool.length<2)return;
-  const k=(+li.dataset.k+1)%pool.length,next=pool[k];
+  const li=fEls[i],next=fila.shift();if(!next)return;
   const im=new Image();im.alt=next.alt||'';im.decoding='async';
-  const show=()=>{const old=$('img.on',li);li.appendChild(im);void im.offsetWidth;im.classList.add('on');if(old){old.classList.remove('on');setTimeout(()=>old.remove(),1500)}
-    li.dataset.k=k;li.setAttribute('aria-label',(next.alt||'Foto')+' (ampliar)')};
-  im.onload=show;im.onerror=()=>{li.dataset.k=k};im.src=next.src;
+  im.onload=()=>{const old=$('img.on',li);li.appendChild(im);void im.offsetWidth;im.classList.add('on');if(old){old.classList.remove('on');setTimeout(()=>old.remove(),1500)}
+    fila.push(naTela[i]);naTela[i]=next;li.setAttribute('aria-label',(next.alt||'Foto')+' (ampliar)')};
+  im.onerror=()=>fila.push(next);im.src=next.src;
 }
 let turn=0,hold=false,stop=calm,inView=true;
 const pBtn=$('#pausa');
